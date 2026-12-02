@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* ── Arrow connectors ─────────────────────────────────────────── */
+    .arrow-down::after {
+      content: '';
+      display: block;
+      margin: 0 auto;
+      width: 2px;
+      height: 20px;
+      background: var(--card-border, #4a5568);
+    }
+    .arrow-down-head::after {
+      content: '▼';
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted-foreground, #718096);
+      margin-top: -4px;
+      line-height: 1;
+    }
+    .arrow-up-down {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .arrow-up-down .shaft {
+      width: 2px;
+      height: 32px;
+      background: #319795;
+    }
+    .arrow-up-down .head-top {
+      font-size: 11px;
+      color: #319795;
+      line-height: 1;
+      margin-bottom: -4px;
+    }
+    .arrow-up-down .head-bot {
+      font-size: 11px;
+      color: #319795;
+      line-height: 1;
+      margin-top: -4px;
+    }
+    /* ── Connector line between parallel branches ─────────────────── */
+    .h-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .h-line {
+      border-top: 2px solid var(--card-border, #4a5568);
+      flex: 1;
+    }
+    .dot { width:6px; height:6px; border-radius:50%; background: var(--muted-foreground,#718096); }
+    /* ── Card base ────────────────────────────────────────────────── */
+    .pipe-card {
+      border-radius: 10px;
+      border: 1.5px solid;
+      padding: 10px 14px;
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-bottom: 4px;
+    }
+    .card-title { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+    .card-sub   { font-size: 10px; opacity: .78; margin-bottom: 5px; }
+    .bullet-list { list-style: none; padding: 0; margin: 0; }
+    .bullet-list li { font-size: 10px; padding: 1px 0; display: flex; gap: 5px; align-items: flex-start; }
+    .bullet-list li::before { content: '•'; flex-shrink: 0; }
+    .algo-tag {
+      margin-top: 6px;
+      font-size: 9px;
+      border-radius: 4px;
+      padding: 3px 7px;
+      display: inline-block;
+      font-weight: 600;
+    }
+    /* ── DB icon ──────────────────────────────────────────────────── */
+    .db-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .db-cylinder {
+      width: 56px;
+    }
+    .db-top {
+      height: 10px;
+      background: #319795;
+      border-radius: 50%;
+      border: 1.5px solid #2c7a7b;
+    }
+    .db-body {
+      height: 24px;
+      background: #2c7a7b;
+      border-left: 1.5px solid #2c7a7b;
+      border-right: 1.5px solid #2c7a7b;
+      position: relative;
+    }
+    .db-body::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: -1.5px; right: -1.5px;
+      height: 10px;
+      background: #319795;
+      border-radius: 0 0 50% 50% / 0 0 5px 5px;
+      border: 1.5px solid #2c7a7b;
+    }
+    .db-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #319795;
+      margin-top: 2px;
+      text-align: center;
+      letter-spacing: .04em;
+    }
+  </style>
+</head>
+
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+<div class="py-4 px-3" style="max-width:680px; margin:0 auto;">
+
+  <!-- ── Title ──────────────────────────────────────────────────────── -->
+  <div class="text-center mb-5">
+    <div class="text-sm font-bold tracking-wide" style="color:var(--foreground)">AI Classroom Attention &amp; Behavior Analysis System</div>
+    <div class="text-xs mt-0.5" style="color:var(--muted-foreground)">Complete Pipeline Flowchart</div>
+  </div>
+
+  <!-- ══ 0. Student Registration / Enrollment ══════════════════════ -->
+  <div class="pipe-card" style="background:#0d4a4a22;border-color:#319795;">
+    <span class="badge" style="background:#319795;color:#fff;">MODULE 0</span>
+    <div class="card-title" style="color:#81e6d9;">Student Registration / Enrollment</div>
+    <div class="card-sub" style="color:#4fd1c5;">Pre-session setup → trains local recognition model</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>Enter student details — Name, Course, Department / Year</li>
+      <li>Capture 20–30 face images (varied angles &amp; lighting)</li>
+      <li>Store face data locally in <code style="font-size:9px;background:#1a2a2a;padding:1px 4px;border-radius:3px;">data/students/</code></li>
+      <li>Train the face recognition model on enrolled faces</li>
+    </ul>
+    <span class="algo-tag" style="background:#0d4a4a;color:#81e6d9;border:1px solid #319795;">
+      Algorithm: FaceNet embeddings / LBPH (OpenCV)
+    </span>
+  </div>
+
+  <!-- ── Arrow + DB icon between 0 and 5A ─────────────────────────── -->
+  <div class="flex items-center justify-center gap-3 my-1">
+    <!-- Left: downward arrow into the main flow -->
+    <div class="flex flex-col items-center" style="flex:1; max-width:280px;">
+      <div class="arrow-up-down">
+        <div class="head-top">▲</div>
+        <div class="shaft"></div>
+        <div class="head-bot">▼</div>
+      </div>
+      <div class="text-center mt-0.5" style="font-size:9px;color:#319795;font-weight:600;">enrolls / queries</div>
+    </div>
+    <!-- Center: DB icon -->
+    <div class="db-icon" style="flex:0 0 auto;">
+      <div class="db-cylinder">
+        <div class="db-top"></div>
+        <div class="db-body"></div>
+      </div>
+      <div class="db-label">Student<br>Database</div>
+    </div>
+    <!-- Right: placeholder to balance -->
+    <div style="flex:1; max-width:280px;"></div>
+  </div>
+
+  <!-- ══ 1. Video Acquisition ══════════════════════════════════════ -->
+  <div class="pipe-card mt-1" style="background:#1a2a3a22;border-color:#4299e1;">
+    <span class="badge" style="background:#2b6cb0;color:#fff;">MODULE 1</span>
+    <div class="card-title" style="color:#90cdf4;">Video Acquisition</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>OpenCV <code style="font-size:9px;">VideoCapture</code> — webcam, RTSP stream, or video file</li>
+      <li>DSHOW backend on Windows; RTSP auto-reconnect retry</li>
+    </ul>
+    <span class="algo-tag" style="background:#1a2a3a;color:#90cdf4;border:1px solid #4299e1;">CAP_DSHOW · RTSP · MP4/AVI</span>
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ 2. Frame Extraction ══════════════════════════════════════ -->
+  <div class="pipe-card" style="background:#1a2a3a22;border-color:#4299e1;">
+    <span class="badge" style="background:#2b6cb0;color:#fff;">MODULE 2</span>
+    <div class="card-title" style="color:#90cdf4;">Frame Extraction</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>Configurable target FPS (default 5 fps)</li>
+      <li>Frame-stride for recorded video; wall-clock for live streams</li>
+    </ul>
+    <span class="algo-tag" style="background:#1a2a3a;color:#90cdf4;border:1px solid #4299e1;">Temporal Sampling · SampledFrame dataclass</span>
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ 3. Preprocessing ══════════════════════════════════════════ -->
+  <div class="pipe-card" style="background:#2a1a3a22;border-color:#9f7aea;">
+    <span class="badge" style="background:#6b46c1;color:#fff;">MODULE 3</span>
+    <div class="card-title" style="color:#d6bcfa;">Preprocessing</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>Aspect-preserving resize (640×360)</li>
+      <li>Gaussian blur denoising (3×3 kernel)</li>
+      <li>CLAHE illumination normalization (LAB L-channel)</li>
+    </ul>
+    <span class="algo-tag" style="background:#2a1a3a;color:#d6bcfa;border:1px solid #9f7aea;">CLAHE · GaussianBlur · LAB colorspace</span>
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ 4. Face Detection & Tracking ════════════════════════════ -->
+  <div class="pipe-card" style="background:#2a1a1a22;border-color:#fc8181;">
+    <span class="badge" style="background:#c53030;color:#fff;">MODULE 4</span>
+    <div class="card-title" style="color:#feb2b2;">Face Detection &amp; Tracking</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>YuNet (<code style="font-size:9px;">cv2.FaceDetectorYN</code>) — 5-pt landmarks, score threshold 0.65</li>
+      <li>Haar Cascade fallback when YuNet model absent</li>
+      <li>Centroid Tracker — persistent IDs across occlusions</li>
+    </ul>
+    <span class="algo-tag" style="background:#2a1a1a;color:#feb2b2;border:1px solid #fc8181;">YuNet ONNX · CentroidTracker · IoU-free matching</span>
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ Parallel branch: 5A | 5B | 5C ════════════════════════════ -->
+  <div class="text-center text-xs mb-1" style="color:var(--muted-foreground);">↓ per tracked face</div>
+  <div class="flex gap-2 items-stretch">
+
+    <!-- 5A Face Recognition -->
+    <div class="pipe-card flex-1" style="background:#0d4a4a22;border-color:#319795;">
+      <span class="badge" style="background:#319795;color:#fff;">MODULE 5A</span>
+      <div class="card-title" style="color:#81e6d9;">Face Recognition</div>
+      <ul class="bullet-list" style="color:var(--foreground)">
+        <li>LBPH recognizer, 160×160 CLAHE crops</li>
+        <li>Confidence threshold 78 → named or Track-N</li>
+        <li>Loads from Student Database (Module 0)</li>
+      </ul>
+      <span class="algo-tag" style="background:#0d4a4a;color:#81e6d9;border:1px solid #319795;">LBPH · LBPHFaceRecognizer</span>
+    </div>
+
+    <!-- 5B Emotion -->
+    <div class="pipe-card flex-1" style="background:#2a2a0d22;border-color:#d69e2e;">
+      <span class="badge" style="background:#b7791f;color:#fff;">MODULE 5B</span>
+      <div class="card-title" style="color:#faf089;">Emotion Analysis</div>
+      <ul class="bullet-list" style="color:var(--foreground)">
+        <li>7 scale-invariant landmark features</li>
+        <li>MediaPipe blendshapes (smile, frown…)</li>
+        <li>Classes: happy / neutral / sad / focused</li>
+      </ul>
+      <span class="algo-tag" style="background:#2a2a0d;color:#faf089;border:1px solid #d69e2e;">Softmax heuristic · sklearn clf</span>
+    </div>
+
+    <!-- 5C Head Pose & Gaze -->
+    <div class="pipe-card flex-1" style="background:#0d1a2a22;border-color:#63b3ed;">
+      <span class="badge" style="background:#2b6cb0;color:#fff;">MODULE 5C</span>
+      <div class="card-title" style="color:#bee3f8;">Head Pose &amp; Gaze</div>
+      <ul class="bullet-list" style="color:var(--foreground)">
+        <li>MediaPipe FaceLandmarker (478 pts)</li>
+        <li>solvePnP → yaw / pitch / roll</li>
+        <li>EAR blink &amp; drowsiness detection</li>
+        <li>Iris gaze deviation</li>
+      </ul>
+      <span class="algo-tag" style="background:#0d1a2a;color:#bee3f8;border:1px solid #63b3ed;">solvePnP · EAR · MediaPipe</span>
+    </div>
+
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ 6. Per-Student Outputs ════════════════════════════════════ -->
+  <div class="pipe-card" style="background:#1a2a1a22;border-color:#68d391;">
+    <span class="badge" style="background:#276749;color:#fff;">MODULE 6</span>
+    <div class="card-title" style="color:#9ae6b4;">Per-Student Outputs</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>Attendance — present / absent (seen ≥ 2 s)</li>
+      <li>Emotion engagement score [0–1]</li>
+      <li>Attention state — engaged / distracted / drowsy / idle</li>
+    </ul>
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ 7. Attention Classifier ══════════════════════════════════ -->
+  <div class="pipe-card" style="background:#2a1a2a22;border-color:#b794f4;">
+    <span class="badge" style="background:#6b46c1;color:#fff;">MODULE 7</span>
+    <div class="card-title" style="color:#e9d8fd;">Attention Classifier + Temporal Aggregation</div>
+    <ul class="bullet-list" style="color:var(--foreground)">
+      <li>14-feature vector: pose + gaze + EAR + emotion probs</li>
+      <li>RandomForestClassifier (150 trees) — 99.8% 5-fold CV</li>
+      <li>TemporalWindowAggregator (5 s windows)</li>
+      <li>Heuristic fallback when RF not trained</li>
+    </ul>
+    <span class="algo-tag" style="background:#2a1a2a;color:#e9d8fd;border:1px solid #b794f4;">Random Forest · sklearn · Window aggregation</span>
+  </div>
+
+  <div class="arrow-down arrow-down-head my-0.5"></div>
+
+  <!-- ══ 8 & 9 side by side ════════════════════════════════════════ -->
+  <div class="flex gap-2 items-stretch">
+
+    <!-- 8. Dashboard -->
+    <div class="pipe-card flex-1" style="background:#2a1a1a22;border-color:#f687b3;">
+      <span class="badge" style="background:#97266d;color:#fff;">MODULE 8</span>
+      <div class="card-title" style="color:#fed7e2;">Streamlit Dashboard</div>
+      <ul class="bullet-list" style="color:var(--foreground)">
+        <li>Live annotated video (JPEG ~31 ms/frame)</li>
+        <li>Per-student HTML status table</li>
+        <li>Plotly trend &amp; breakdown charts</li>
+        <li>Drowsiness / distraction alerts</li>
+        <li>CSV export buttons</li>
+      </ul>
+      <span class="algo-tag" style="background:#2a1a1a;color:#fed7e2;border:1px solid #f687b3;">Streamlit · Plotly · pyarrow-free</span>
+    </div>
+
+    <!-- 9. Reports -->
+    <div class="pipe-card flex-1" style="background:#1a2a1a22;border-color:#68d391;">
+      <span class="badge" style="background:#276749;color:#fff;">MODULE 9</span>
+      <div class="card-title" style="color:#9ae6b4;">Reports</div>
+      <ul class="bullet-list" style="color:var(--foreground)">
+        <li>Session attendance CSV (present / absent)</li>
+        <li>Per-student behavior summary (% engaged…)</li>
+        <li>Class-wide timeline trends CSV</li>
+        <li>Pandas-based, local storage only</li>
+      </ul>
+      <span class="algo-tag" style="background:#1a2a1a;color:#9ae6b4;border:1px solid #68d391;">Pandas · CSV · ClassroomReporter</span>
+    </div>
+
+  </div>
+
+  <!-- ── Footer note ─────────────────────────────────────────────── -->
+  <div class="mt-4 text-center text-xs" style="color:var(--muted-foreground);">
+    🔒 All processing is <strong>100% local</strong> — no frames or biometric data leave this machine.
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# AI Classroom Attention & Behavior Analysis System - Python 3.12 Dependencies
+# Install with: python -m pip install -r requirements.txt
+
+# Computer Vision & Image Processing
+opencv-contrib-python>=4.10.0.84,<5.0.0
+mediapipe>=0.10.14,<0.11.0
+numpy>=1.26.4,<2.0.0
+
+# Machine Learning & Data Analysis
+scikit-learn>=1.5.0,<1.7.0
+scipy>=1.13.0,<1.18.0
+pandas>=2.2.0,<2.4.0
+joblib>=1.4.0,<1.6.0
+
+# Dashboard & Visualization
+streamlit>=1.38.0,<1.45.0
+plotly>=5.24.0,<6.1.0
+pillow>=10.4.0,<13.0.0
+pyarrow>=17.0.0,<20.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
